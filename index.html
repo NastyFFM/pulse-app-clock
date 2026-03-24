@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Analog Clock</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d14;display:flex;align-items:center;justify-content:center;height:100vh;font-family:-apple-system,sans-serif;color:#e0e0e0}
+.clock{position:relative;width:240px;height:240px;border-radius:50%;border:3px solid #4ecdc4;background:#13131f}
+.center{position:absolute;top:50%;left:50%;width:10px;height:10px;background:#4ecdc4;border-radius:50%;transform:translate(-50%,-50%);z-index:10}
+.hand{position:absolute;bottom:50%;left:50%;transform-origin:50% 100%;border-radius:3px}
+.hour{width:4px;height:60px;background:#e0e0e0;margin-left:-2px}
+.minute{width:3px;height:80px;background:#4ecdc4;margin-left:-1.5px}
+.second{width:1px;height:90px;background:#e74c3c;margin-left:-.5px}
+.mark{position:absolute;top:8px;left:50%;width:2px;height:12px;background:#4ecdc4;margin-left:-1px;transform-origin:50% 112px}
+.mark.big{height:16px;width:3px;margin-left:-1.5px;background:#e0e0e0}
+.digital{text-align:center;margin-top:20px;font-size:18px;font-variant-numeric:tabular-nums;color:#4ecdc4}
+</style>
+</head>
+<body>
+<div>
+  <div class="clock" id="clock">
+    <div class="center"></div>
+    <div class="hand hour" id="hr"></div>
+    <div class="hand minute" id="mn"></div>
+    <div class="hand second" id="sc"></div>
+  </div>
+  <div class="digital" id="digital"></div>
+</div>
+<script>
+// Add hour marks
+const clock = document.getElementById('clock');
+for(let i=0;i<12;i++){
+  const m=document.createElement('div');
+  m.className='mark'+(i%3===0?' big':'');
+  m.style.transform='rotate('+i*30+'deg)';
+  clock.appendChild(m);
+}
+function tick(){
+  const d=new Date();
+  const h=d.getHours()%12,m=d.getMinutes(),s=d.getSeconds(),ms=d.getMilliseconds();
+  document.getElementById('hr').style.transform='rotate('+(h*30+m*.5)+'deg)';
+  document.getElementById('mn').style.transform='rotate('+(m*6+s*.1)+'deg)';
+  document.getElementById('sc').style.transform='rotate('+(s*6+ms*.006)+'deg)';
+  document.getElementById('digital').textContent=d.toLocaleTimeString('de-DE');
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
